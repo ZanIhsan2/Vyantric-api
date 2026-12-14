@@ -5,6 +5,19 @@ const { AppError, NotFound, BadRequest } = require('./core/errors');
 
 const BODY_METHODS = new Set(['POST', 'PUT', 'PATCH']);
 
+function getClientIp(req) {
+  const forwardedFor = req.headers?.['x-forwarded-for'];
+  if (typeof forwardedFor === 'string' && forwardedFor.trim().length > 0) {
+    const firstIp = forwardedFor.split(',')[0].trim();
+    if (firstIp) return firstIp;
+  }
+  if (Array.isArray(forwardedFor) && forwardedFor.length > 0) {
+    const firstIp = String(forwardedFor[0]).split(',')[0].trim();
+    if (firstIp) return firstIp;
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
 function createApp({ db, config, logger = console }) {
   const router = buildRouter({ db, config });
 
@@ -35,7 +48,7 @@ function createApp({ db, config, logger = console }) {
 
       const ctx = {
         req, res, config,
-        ip: req.socket.remoteAddress,
+        ip: getClientIp(req),
         params: match.params,
         query: Object.fromEntries(url.searchParams),
         body: undefined,

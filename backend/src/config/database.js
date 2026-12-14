@@ -3,11 +3,19 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
-function openDatabase(file) {
-  if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
-  const db = new DatabaseSync(file);
+function openDatabase(file = ':memory:') {
+  const isMemory = !file || file === ':memory:';
+  if (!isMemory) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+  }
+
+  const db = new DatabaseSync(isMemory ? ':memory:' : file);
   db.exec('PRAGMA foreign_keys = ON;');
-  if (file !== ':memory:') db.exec('PRAGMA journal_mode = WAL;');
+
+  if (!isMemory) {
+    db.exec('PRAGMA journal_mode = WAL;');
+  }
+
   return db;
 }
 
