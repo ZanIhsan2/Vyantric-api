@@ -1,10 +1,10 @@
-'use strict';
+"use strict";
 
-const config = require('../src/config');
-const { openDatabase } = require('../src/config/database');
-const { migrate } = require('../src/db/migrate');
-const { seed } = require('../src/seeders');
-const { createApp } = require('../src/app');
+const config = require("../src/config");
+const { openDatabase } = require("../src/config/database");
+const { migrate } = require("../src/db/migrate");
+const { seed } = require("../src/seeders");
+const { createApp } = require("../src/create-app");
 
 let cachedHandler = null;
 
@@ -13,10 +13,10 @@ function getHandler() {
     return cachedHandler;
   }
 
-  const db = openDatabase(':memory:');
+  const db = openDatabase(":memory:");
   migrate(db);
 
-  const count = db.prepare('SELECT COUNT(*) AS n FROM packages').get();
+  const count = db.prepare("SELECT COUNT(*) AS n FROM packages").get();
   if (!count || count.n === 0) {
     seed(db);
   }
