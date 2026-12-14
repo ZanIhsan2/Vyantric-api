@@ -310,8 +310,6 @@ Hasil run terakhir: `tests 48 · pass 48 · fail 0`.
 
 ---
 
-Reviewer cukup menjalankan: `cp .env.example .env && npm run setup && npm start`.
-
 ## 8. Catatan & pengembangan lanjut
 
 - SQLite dipakai karena paling praktis; ganti driver di `config/database.js` dan `repositories/` bila ingin PostgreSQL/MySQL. Migrasi berupa SQL biasa (`src/db/migrations`).
