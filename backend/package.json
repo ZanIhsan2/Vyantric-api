@@ -2,7 +2,7 @@
   "name": "vyantric-api",
   "version": "1.0.0",
   "description": "REST API backend untuk Website Company Profile Vyantric (berdasarkan VYANTRIC - General Deck)",
-  "main": "src/server.js",
+  "main": "src/local-server.js",
   "private": true,
   "license": "UNLICENSED",
   "engines": {
