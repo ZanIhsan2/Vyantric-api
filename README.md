@@ -310,13 +310,6 @@ Hasil run terakhir: `tests 48 · pass 48 · fail 0`.
 
 ---
 
-## 7. Mengemas untuk reviewer
-
-```bash
-git init && git add . && git commit -m "Vyantric API"          # .env & *.db sudah di-ignore
-# atau ZIP (tanpa .env dan data/*.db):
-zip -r vyantric-api.zip . -x ".env" "data/*.db*" ".git/*"
-```
 Reviewer cukup menjalankan: `cp .env.example .env && npm run setup && npm start`.
 
 ## 8. Catatan & pengembangan lanjut
