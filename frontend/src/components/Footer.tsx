@@ -1,4 +1,4 @@
-import { Building2, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { Building2, Mail, Phone } from 'lucide-react';
 import type { CompanyProfileData, ContactItem } from '../types/api';
 
 interface FooterProps {
@@ -7,6 +7,7 @@ interface FooterProps {
 }
 
 export function Footer({ profile, contacts }: FooterProps) {
+  const displayName = profile?.name || 'Vyantric';
   const contactList = contacts ?? profile?.contacts ?? [];
   const personContact = contactList.find((c) => c.type === 'person');
   const officeContact = contactList.find((c) => c.type === 'office');
@@ -17,10 +18,14 @@ export function Footer({ profile, contacts }: FooterProps) {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-2.5 text-white">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600">
-                <ShieldCheck className="h-5 w-5" />
+              <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-brand-600 shadow-sm">
+                <img
+                  src="/logo.webp"
+                  alt={`${displayName} logo`}
+                  className="h-full w-full object-contain"
+                />
               </div>
-              <span className="font-sans text-xl font-extrabold">{profile?.name || 'Vyantric'}</span>
+              <span className="font-sans text-xl font-extrabold">{displayName}</span>
             </div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
               {profile?.tagline || 'Continuous Cybersecurity Operations, Run for You.'}{' '}
@@ -83,7 +88,7 @@ export function Footer({ profile, contacts }: FooterProps) {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} {profile?.name || 'Vyantric'}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {displayName}. All rights reserved.</p>
           <p>ASEAN-Based Managed Security Operations · Evidence-Ready · Vendor-Agnostic</p>
         </div>
       </div>

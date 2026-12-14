@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, ShieldCheck, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '#landscape', label: 'Why Vyantric' },
@@ -16,14 +16,15 @@ export function Navbar({ companyName = 'Vyantric' }: { companyName?: string }) {
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-brand-950/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a href="#top" className="flex items-center gap-2.5 text-white">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
-            <ShieldCheck className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-brand-600 shadow-sm">
+            <img
+              src="/logo.webp"
+              alt={`${companyName} logo`}
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <span className="font-sans text-lg font-extrabold tracking-tight">{companyName}</span>
-            <span className="ml-2 hidden rounded border border-slate-700 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-slate-300 sm:inline-block">
-              24/7 SOC
-            </span>
           </div>
         </a>
 
