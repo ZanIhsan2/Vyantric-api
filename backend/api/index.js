@@ -26,6 +26,14 @@ function getHandler() {
 }
 
 module.exports = async function handler(req, res) {
+  const url = new URL(req.url, "http://localhost");
+  const originalPath = url.searchParams.get("__vercel_path");
+
+  if (originalPath) {
+    url.searchParams.delete("__vercel_path");
+    req.url = `${originalPath}${url.search}`;
+  }
+
   const appHandler = getHandler();
   return appHandler(req, res);
 };
