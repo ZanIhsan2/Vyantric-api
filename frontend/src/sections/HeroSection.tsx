@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Layers, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers, Shield } from 'lucide-react';
 import type { ApiError } from '../api/client';
 import { ErrorBanner } from '../components/StateViews';
 import type { CompanyProfileData } from '../types/api';
